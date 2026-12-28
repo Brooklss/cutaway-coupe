@@ -4,8 +4,6 @@ An interactive 3D cutaway of a 1950s-style coupe with its whole drive train runn
 
 **[Open it in your browser](https://brooklss.github.io/cutaway-coupe/)**
 
-![The cutaway coupe outside the garage](preview.jpg)
-
 ## What you can do
 
 - Drag to orbit, pinch or scroll to zoom.
