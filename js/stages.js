@@ -1,0 +1,28 @@
+// The stops along the power path: where to look, what to say, what to point at.
+// view: [target x, y, z, visible width in metres, visible height, azimuth deg, elevation deg]
+export const STAGES = [
+  { id: 'car', name: 'Whole car', view: [.02, .62, 0, 5.1, 1.9, 0, 5], text: 'Fuel goes in at the tail, turns to motion in the four cylinders, and runs back through the clutch, gearbox and prop shaft to the rear wheels. Everything you see is geared together.',
+    labels: [['Engine', -.83, .80, .05, -30, -64], ['Clutch', -.48, .48, .05, 8, -72], ['Gearbox', -.17, .42, .1, 26, -46], ['Prop shaft', .62, .36, .03, 0, 54], ['Differential', 1.35, .36, .06, 34, -66], ['Fuel tank', 1.92, .55, .27, 22, -44]] },
+  { id: 'fuel', name: 'Fuel', view: [.42, .46, .1, 3.7, 1.2, 0, 7], text: 'A small diaphragm pump, nudged by a cam on the engine, pulls petrol from the tank along the copper line under the floor and pushes it up to the carburettor. Press the throttle and the pulses run faster.',
+    labels: [['Tank', 1.92, .52, .27, 0, -58], ['Copper fuel line', .6, .195, .13, 0, 44], ['Fuel pump', -1.085, .47, .12, 28, 58]] },
+  { id: 'carb', name: 'Carburettor', view: [-.83, .875, -.15, .56, .30, 10, 5], text: 'Air is drawn through the filter and down a throat that narrows. The narrow part speeds the air up, and its low pressure sucks petrol out of a fine jet as mist. The throttle plate below sets how much gets in.',
+    labels: [['Air filter', -.80, .955, -.07, 70, -48], ['Narrow throat', -.827, .895, -.165, -96, -10], ['Throttle plate', -.82, .866, -.16, 104, 26], ['Fuel feed', -.93, .888, -.11, -110, 48]] },
+  { id: 'cyl', name: 'Cylinders', view: [-.828, .55, 0, .74, .56, 0, 4], strokes: 1, text: 'Each piston repeats four strokes: draw in mixture (blue), squeeze it (violet), burn it (orange), push out the waste (grey). The cylinders fire in the order 1, 3, 4, 2, so one of them is always pushing.',
+    labels: [['Spark plug', -1.03, .64, .0, -34, -84], ['Piston', -.895, .58, .05, 0, 86], ['Connecting rod', -.76, .47, .02, 58, 64], ['Coolant jacket', -.6925, .56, .01, 84, -96]] },
+  { id: 'valve', name: 'Valves', view: [-.828, .745, 0, .66, .34, 0, 6], strokes: 1, text: 'The camshaft turns at half crank speed. Its egg-shaped lobes press each valve open at the right moment, and the spring snaps it shut. A chain at the front keeps valves and pistons in step.',
+    labels: [['Camshaft lobe', -.92, .80, .02, 0, -60], ['Intake valve', -1.0565, .64, .01, -30, 76], ['Exhaust valve', -.7335, .64, .01, 0, 80], ['Valve spring', -.5985, .74, .01, 44, 62], ['Timing chain', -1.15, .72, .04, -16, -84]] },
+  { id: 'crank', name: 'Crankshaft', view: [-.83, .38, 0, .76, .42, -16, 9], text: 'The rods push on offset pins, which turns up-and-down into round-and-round. Heavy counterweights cancel the shake, and an oil bath in the sump keeps the bearings from touching metal to metal.',
+    labels: [['Crank pin', -.895, .36, .04, -20, -80], ['Counterweight', -.79, .32, .05, 40, 74], ['Oil sump', -.68, .215, .0, 56, 40]] },
+  { id: 'clutch', name: 'Clutch', view: [-.45, .37, 0, .46, .38, 24, 10], text: 'A friction disc is clamped between the flywheel and a sprung pressure plate, so it turns with the engine. Hold the clutch button: the plate backs off, the disc slips free and the gearbox is on its own.', clutch: 1,
+    labels: [['Flywheel', -.504, .49, .05, -62, -30], ['Friction disc', -.488, .45, .09, -84, 44], ['Pressure plate', -.455, .47, .04, 48, -56], ['Release bearing', -.415, .36, .03, 66, 46]] },
+  { id: 'gear', name: 'Gearbox', view: [-.13, .36, 0, .50, .36, 10, 8], text: 'All the gear pairs stay in mesh and spin all the time. Choosing a gear slides a brass sleeve that locks just one of them to the output shaft. Fourth joins input to output directly, one to one.',
+    labels: [['Input gear', -.30, .39, .03, -24, -70], ['Sliding sleeve', -.08, .40, .03, 10, -84], ['Layshaft', -.165, .27, .04, -30, 58], ['Output shaft', .06, .36, .02, 46, 56]] },
+  { id: 'prop', name: 'Prop shaft', view: [.62, .36, 0, 1.35, .5, 0, 7], text: 'A steel tube carries the turning force to the back axle. The axle rides up and down on its springs, so a cross-shaped universal joint at each end lets the shaft bend while it spins.',
+    labels: [['Universal joint', .205, .36, .04, 14, -62], ['Prop shaft', .62, .36, .03, 0, 52], ['Exhaust silencer', .58, .2, -.12, 60, 74]] },
+  { id: 'diff', name: 'Differential', view: [1.30, .34, 0, .50, .40, -20, 11], fade: 1, text: 'A small pinion turns a big ring gear 3.7 times slower, with 3.7 times the force, and sends it round the corner to the wheels. Bevel gears inside let the outer wheel run faster in a bend.',
+    labels: [['Pinion', 1.20, .345, .02, -44, -74], ['Ring gear', 1.35, .455, .05, 10, -50], ['Bevel gears', 1.35, .34, .03, 78, 52], ['Half shaft', 1.352, .33, .24, -70, 60]] },
+  { id: 'wheel', name: 'Wheels', view: [1.36, .36, .6, 1.1, .8, 22, 8], text: 'The half shafts turn the wire wheels, and the tyres push the road backwards. Here the road is a moving belt, so it runs at exactly the speed of the tyre. The near brake drum is left off so you can see in.',
+    labels: [['Wire wheel', 1.22, .46, .70, -60, -64], ['Leaf spring', 1.02, .30, .45, -46, 58], ['Moving road', 1.75, 0, .9, 0, 34]] },
+  { id: 'exh', name: 'Exhaust', view: [.75, .34, -.1, 3.2, 1.0, 0, 6], text: 'Burnt gas leaves the head glowing hot, joins into one pipe and passes baffles in the silencer that break up the sound. It cools all the way to the tail. Follow the slugs from orange to grey.',
+    labels: [['Hot pipe', .02, .195, -.17, -40, 56], ['Silencer', .58, .2, -.12, 0, 52], ['Tail pipe', 2.3, .295, -.28, -10, -52]] },
+];
